@@ -43,11 +43,17 @@ En Postman crea una petición:
 - URL: `http://localhost:8080/tasks`
 - Pulsa **Send**.
 
-Respuesta esperada: código `200 OK` y, como cuerpo, la lista de tareas en texto plano:
+Respuesta esperada: código `200 OK`, `Content-Type: application/json; charset=utf-8` y, como cuerpo, un array JSON:
 
+```json
+[
+  {"id":1,"titulo":"Aprender Java","completada":true},
+  {"id":2,"titulo":"Crear la API de tareas","completada":false},
+  {"id":3,"titulo":"Probar GET /tasks en Postman","completada":false}
+]
 ```
-[#1 [completada] Aprender Java, #2 [pendiente] Crear la API de tareas, #3 [pendiente] Probar GET /tasks en Postman]
-```
+
+La respuesta también incluye la cabecera `Access-Control-Allow-Origin: *` para permitir las peticiones del frontend.
 
 #### Endpoints pendientes
 
@@ -114,7 +120,7 @@ TaskService
 TaskRepository (interfaz)  ->  InMemoryTaskRepository
    |
    v
-HttpResponses.send(ex, status, body)
+HttpResponses.send / sendJson
    |
    v
 Postman
@@ -266,10 +272,10 @@ Task findById(int id);
 
 Y en `InMemoryTaskRepository` debes implementar ese método. Si te olvidas de la implementación, el proyecto no compila.
 
-### f) Responder con `HttpResponses.send`
+### f) Responder con `HttpResponses.sendJson`
 
 ```java
-HttpResponses.send(ex, 200, task.toString());
+HttpResponses.sendJson(ex, 200, task.toJson());
 ```
 
 Elige el código según el resultado:
