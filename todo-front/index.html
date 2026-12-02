@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis tareas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="cabecera">
+        <h1>Mis tareas</h1>
+        <p>Una lista sencilla conectada a la API de Java.</p>
+    </header>
+
+    <main class="contenido">
+        <div id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></div>
+
+        <section class="tarjeta" aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista">Lista de tareas</h2>
+            <ul id="lista-tareas" class="lista-tareas"></ul>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="titulo-nueva">
+            <h2 id="titulo-nueva">Nueva tarea</h2>
+            <form id="form-nueva" class="formulario">
+                <label for="titulo">Título</label>
+                <div class="fila">
+                    <input id="titulo" name="titulo" type="text" placeholder="Comprar pan" autocomplete="off" required>
+                    <button type="submit">Añadir</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="titulo-buscar">
+            <h2 id="titulo-buscar">Buscar por id</h2>
+            <form id="form-buscar" class="formulario">
+                <label for="id-tarea">Id de la tarea</label>
+                <div class="fila">
+                    <input id="id-tarea" name="id" type="number" min="1" placeholder="1" required>
+                    <button type="submit">Buscar</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
