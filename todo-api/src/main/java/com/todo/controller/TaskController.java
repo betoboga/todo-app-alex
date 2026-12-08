@@ -1,19 +1,19 @@
 package com.todo.controller;
 
+import java.io.IOException;
+import java.util.List;
+
 import com.sun.net.httpserver.HttpExchange;
 import com.todo.http.HttpResponses;
 import com.todo.model.Task;
 import com.todo.service.TaskService;
 
-import java.io.IOException;
-import java.util.List;
-
 public class TaskController {
+    
+    private TaskService service;
 
-    private final TaskService service;
-
-    public TaskController(TaskService service) {
-        this.service = service;
+    public TaskController() {
+        this.service = new TaskService();
     }
 
     // Decide qué método atiende la petición según el método HTTP y la ruta

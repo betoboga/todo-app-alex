@@ -1,16 +1,17 @@
 package com.todo.service;
 
 import com.todo.model.Task;
+import com.todo.repository.InMemoryTaskRepository;
 import com.todo.repository.TaskRepository;
 
 import java.util.List;
 
 public class TaskService {
 
-    private final TaskRepository repository;
+    private InMemoryTaskRepository repository;
 
-    public TaskService(TaskRepository repository) {
-        this.repository = repository;
+    public TaskService() {
+        this.repository = new InMemoryTaskRepository();
     }
 
     public List<Task> findAll() {
