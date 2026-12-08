@@ -16,4 +16,8 @@ public class TaskService {
     public List<Task> findAll() {
         return repository.findAll();
     }
+
+    public Task devolverPorID(int id) {
+        return repository.devolverPorID(id);
+    }
 }
