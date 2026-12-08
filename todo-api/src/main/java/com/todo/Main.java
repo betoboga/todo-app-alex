@@ -13,15 +13,17 @@ public class Main {
 
     public static void main(String[] args) throws IOException {
         // Inyección manual de dependencias: repository -> service -> controller
-        TaskRepository repository = new InMemoryTaskRepository();
-        TaskService service = new TaskService(repository);
-        TaskController controller = new TaskController(service);
+
+        TaskController controller = new TaskController();
 
         HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
         server.createContext("/tasks", controller::handle);
-        server.start();
+        server.start(); 
 
         System.out.println("Servidor en http://localhost:8080");
         System.out.println("main terminado");
     }
+
+
+ 
 }

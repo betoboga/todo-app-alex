@@ -10,17 +10,17 @@ import java.util.List;
 
 public class TaskController {
 
-    private final TaskService service;
+    private  TaskService service;
 
-    public TaskController(TaskService service) {
-        this.service = service;
+    public TaskController() {
+        this.service = new TaskService();
     }
 
     // Decide qué método atiende la petición según el método HTTP y la ruta
     public void handle(HttpExchange ex) throws IOException {
         String metodo = ex.getRequestMethod();
         String ruta = ex.getRequestURI().getPath();
-
+        
         if (metodo.equals("GET") && ruta.equals("/tasks")) {
             getAll(ex);
         } else if (metodo.equals("GET") && ruta.startsWith("/tasks/")) {
@@ -60,5 +60,5 @@ public class TaskController {
         HttpResponses.send(ex, 501, "No implementado");
     }
 
-    // TODO (alumno): quedan por implementar PUT /tasks/{id}/completar y DELETE /tasks/{id}.
+ 
 }
