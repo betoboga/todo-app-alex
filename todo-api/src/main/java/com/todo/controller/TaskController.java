@@ -1,16 +1,16 @@
 package com.todo.controller;
 
+import java.io.IOException;
+import java.util.List;
+
 import com.sun.net.httpserver.HttpExchange;
 import com.todo.http.HttpResponses;
 import com.todo.model.Task;
 import com.todo.service.TaskService;
 
-import java.io.IOException;
-import java.util.List;
-
 public class TaskController {
-
-    private  TaskService service;
+    
+    private TaskService service;
 
     public TaskController() {
         this.service = new TaskService();
@@ -24,7 +24,7 @@ public class TaskController {
         if (metodo.equals("GET") && ruta.equals("/tasks")) {
             getAll(ex);
         } else if (metodo.equals("GET") && ruta.startsWith("/tasks/")) {
-            getById(ex);
+            devolverPorID(ex);
         } else if (metodo.equals("POST") && ruta.equals("/tasks")) {
             create(ex);
         } else {
@@ -48,10 +48,26 @@ public class TaskController {
         HttpResponses.sendJson(ex, 200, json.toString());
     }
 
-    // Devuelve una tarea por su id; de momento responde 501
-    private void getById(HttpExchange ex) throws IOException {
-        // TODO (alumno): obtener el id de la ruta, buscar la tarea y responder 200 con ella (o 404 si no existe).
-        HttpResponses.send(ex, 501, "No implementado");
+    // Devuelve una tarea por su id
+    private void devolverPorID(HttpExchange ex) throws IOException {
+        String ruta = ex.getRequestURI().getPath();
+        String idTexto = ruta.substring("/tasks/".length());
+
+        int id;
+        try {
+            id = Integer.parseInt(idTexto);
+        } catch (NumberFormatException e) {
+            HttpResponses.send(ex, 400, "ID no válido");
+            return;
+        }
+
+        Task task = service.devolverPorID(id);
+        if (task == null) {
+            HttpResponses.send(ex, 404, "Tarea no encontrada");
+            return;
+        }
+
+        HttpResponses.sendJson(ex, 200, task.toJson());
     }
 
     // Crea una nueva tarea; de momento responde 501

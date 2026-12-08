@@ -1,19 +1,18 @@
 package com.todo;
 
+import java.io.IOException;
+import java.net.InetSocketAddress;
+
 import com.sun.net.httpserver.HttpServer;
 import com.todo.controller.TaskController;
 import com.todo.repository.InMemoryTaskRepository;
 import com.todo.repository.TaskRepository;
 import com.todo.service.TaskService;
 
-import java.io.IOException;
-import java.net.InetSocketAddress;
-
 public class Main {
 
     public static void main(String[] args) throws IOException {
         // Inyección manual de dependencias: repository -> service -> controller
-
         TaskController controller = new TaskController();
 
         HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
