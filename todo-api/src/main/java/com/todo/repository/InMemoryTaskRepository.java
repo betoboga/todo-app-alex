@@ -13,11 +13,9 @@ public class InMemoryTaskRepository implements TaskRepository {
     private final List<Task> tasks = new ArrayList<>();
 
     public InMemoryTaskRepository() {
-        //TODO: AGREGAR CATEGORÍA A LAS TAREAS (EJEMPLO: "Trabajo", "Personal", "Hogar", etc.)
-        //TODO AÑADIR CATEGORIA IMPORTANCIA (EJEMPLO: "Alta", "Media", "Baja")
-        tasks.add(new Task(1, "Aprender Java", true ));
-        tasks.add(new Task(2, "Crear la API de tareas", false));
-        tasks.add(new Task(3, "Probar GET /tasks en Postman", false ));
+        tasks.add(new Task(1, "Aprender Java", true, "Trabajo", "Alta"));
+        tasks.add(new Task(2, "Crear la API de tareas", false, "Personal", "Media"));
+        tasks.add(new Task(3, "Probar GET /tasks en Postman", false, "Hogar", "Baja"));
     }
 
     @Override
