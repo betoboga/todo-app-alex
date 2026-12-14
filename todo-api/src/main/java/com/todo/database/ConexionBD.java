@@ -14,7 +14,7 @@ public class ConexionBD {
 		try{
 			return DriverManager.getConnection(URL, USER, PASSWORD);
 
-		}catch(SQLExcepcion e){
+		}catch(SQLException e){
 			System.out.println("No se ha podido conectar con la base de datos");
 		}
 		return null;

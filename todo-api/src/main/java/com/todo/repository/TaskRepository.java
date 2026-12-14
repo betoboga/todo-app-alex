@@ -9,4 +9,10 @@ public interface TaskRepository {
     List<Task> findAll();
     
     Task devolverPorID(int id);
+
+    boolean createTask(Task task);
+
+    Task updateTask(Task task);
+
+    Task deleteTask(int id);
 }

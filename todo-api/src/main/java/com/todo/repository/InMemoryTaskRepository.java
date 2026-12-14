@@ -33,6 +33,24 @@ public class InMemoryTaskRepository implements TaskRepository {
         return null;
     }
 
+    @Override
+    public boolean createTask(Task task) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'createTask'");
+    }
+
+    @Override
+    public Task updateTask(Task task) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'updateTask'");
+    }
+
+    @Override
+    public Task deleteTask(int id) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'deleteTask'");
+    }
+
     //TODO: CREATE TASK
 
 }
