@@ -9,7 +9,7 @@ import com.todo.repository.impl.TaskRepositoryImpl;
 public class TaskService {
 
     private TaskRepositoryImpl repository;
-    
+
     public TaskService() {
         this.repository = new TaskRepositoryImpl();
     }
@@ -23,8 +23,8 @@ public class TaskService {
     }
 
     public List<Task> ordenarPorImportancia(String importancia){
-        /*repository.ordenarPorImportancia(importancia);*/
-        return null;
+        return repository.ordenarPorImportancia(importancia);
+   
     }
 
     public boolean createTask(Task task) {

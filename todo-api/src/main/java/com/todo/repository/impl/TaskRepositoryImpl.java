@@ -74,7 +74,8 @@ public class TaskRepositoryImpl implements TaskRepository  {
             preparedStatement.setString(3, task.getCategoria());
             preparedStatement.setString(4, task.getImportancia());
 
-            if (preparedStatement.executeUpdate() != 1) {
+            int rowsAffected = preparedStatement.executeUpdate();
+            if (rowsAffected != 1) {
                 return false;
             }
 
@@ -140,6 +141,24 @@ public class TaskRepositoryImpl implements TaskRepository  {
                 resultSet.getString("categoria"),
                 resultSet.getString("importancia")
         );
+    }
+
+    public List<Task> ordenarPorImportancia(String importancia) {
+        String sql = "SELECT * FROM task WHERE importancia = ?1 ";
+        List<Task> tasks = new ArrayList<>();
+        try (Connection conexionBD = ConexionBD.conectar();
+            PreparedStatement preparedStatement = conexionBD.prepareStatement(sql)) {
+
+            preparedStatement.setString(1, importancia);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while (resultSet.next()) {
+                tasks.add(mapTask(resultSet));
+            }
+        } catch (SQLException | NullPointerException e) {
+            System.out.println("Error al ordenar tareas por importancia " + importancia + ": " + e.getMessage());
+        }
+        return tasks;
+   
     }
     
 }

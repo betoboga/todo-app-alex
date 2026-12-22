@@ -68,6 +68,59 @@ body {
     list-style: none;
 }
 
+.filtro-importancia {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.etiqueta-filtro {
+    display: block;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.opciones-importancia {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.opcion-importancia {
+    flex: 1 1 90px;
+    padding: 8px 14px;
+    border: 1px solid var(--borde);
+    background: #fff;
+    color: var(--texto-suave);
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.opcion-importancia:hover {
+    border-color: var(--principal);
+    background: #eff6ff;
+    color: var(--principal-oscuro);
+}
+
+.opcion-importancia:focus-visible {
+    outline: none;
+    border-color: var(--principal);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.opcion-importancia.activa,
+.opcion-importancia.activa:hover {
+    border-color: var(--principal);
+    background: var(--principal);
+    color: #fff;
+}
+
 .tarea {
     display: flex;
     align-items: center;
@@ -120,7 +173,8 @@ body {
     gap: 8px;
 }
 
-input {
+input,
+select {
     width: 100%;
     min-width: 0;
     padding: 10px 12px;
@@ -184,6 +238,10 @@ button:hover {
     }
 
     .fila button {
+        width: 100%;
+    }
+
+    .opciones-importancia {
         width: 100%;
     }
 

@@ -24,13 +24,14 @@ public class TaskController {
         
         if (metodo.equals("GET") && ruta.equals("/tasks")) {
             getAll(ex);
-        } else if (metodo.equals("GET") && ruta.startsWith("/tasks/")) {
-            devolverPorID(ex);
         }else if (metodo.equals("GET") && ruta.startsWith("/tasks/nombre-propio/")) {
             devolverNombrePorID(ex);
         }else if (metodo.equals("GET") && ruta.startsWith("/tasks/importancia/")) {
-            devolverNombrePorID(ex);
+            ordenarPorImportancia(ex);
         } else if (metodo.equals("POST") && ruta.equals("/tasks")) {
+            create(ex);
+        } else if (metodo.equals("GET") && ruta.startsWith("/tasks/")) {
+            devolverPorID(ex);
             create(ex);
         } else {
             HttpResponses.send(ex, 404, "No encontrado");
@@ -75,13 +76,15 @@ public class TaskController {
         HttpResponses.sendJson(ex, 200, task.toJson());
     }
     private void ordenarPorImportancia(HttpExchange ex) throws IOException{
-        String ruta = ex.getRequestURI().getPath();
         String importancia = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8).trim();
 
         if(importancia.isEmpty()){
             HttpResponses.send(ex, 400, "El título no puede estar vacío");
             return;
         }
+        List<Task> tareas = service.ordenarPorImportancia(importancia);
+        HttpResponses.sendJson(ex, 200, tareas.toString());
+
     }
 
     // Devuelve solo el nombre de una tarea por su id

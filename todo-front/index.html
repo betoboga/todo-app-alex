@@ -17,6 +17,15 @@
 
         <section class="tarjeta" aria-labelledby="titulo-lista">
             <h2 id="titulo-lista">Lista de tareas</h2>
+            <div class="filtro-importancia">
+                <span class="etiqueta-filtro">Filtrar por importancia</span>
+                <div class="opciones-importancia" role="group" aria-label="Importancia de las tareas">
+                    <button class="opcion-importancia activa" type="button" data-importancia="" aria-pressed="true">Todas</button>
+                    <button class="opcion-importancia" type="button" data-importancia="baja" aria-pressed="false">Baja</button>
+                    <button class="opcion-importancia" type="button" data-importancia="media" aria-pressed="false">Media</button>
+                    <button class="opcion-importancia" type="button" data-importancia="alta" aria-pressed="false">Alta</button>
+                </div>
+            </div>
             <ul id="lista-tareas" class="lista-tareas"></ul>
         </section>
 
