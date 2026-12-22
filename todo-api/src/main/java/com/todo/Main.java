@@ -15,7 +15,6 @@ public class Main {
 
         HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
         server.createContext("/tasks", taskController::handle); /** localhost:8080/tasks */
-        server.createContext("/task/", taskController::handle); /** localhost:8080/task/{id} */
         server.start(); 
 
         System.out.println("Servidor en http://localhost:8080");

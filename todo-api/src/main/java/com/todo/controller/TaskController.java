@@ -26,7 +26,7 @@ public class TaskController {
             getAll(ex);
         } else if (metodo.equals("GET") && ruta.startsWith("/tasks/")) {
             devolverPorID(ex);
-        } else if (metodo.equals("GET") && ruta.startsWith("/task/")) {
+        }else if (metodo.equals("GET") && ruta.startsWith("/tasks/nombre-propio/")) {
             devolverNombrePorID(ex);
         } else if (metodo.equals("POST") && ruta.equals("/tasks")) {
             create(ex);
