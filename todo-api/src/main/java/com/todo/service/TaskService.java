@@ -22,6 +22,11 @@ public class TaskService {
         return repository.devolverPorID(id);
     }
 
+    public List<Task> ordenarPorImportancia(String importancia){
+        /*repository.ordenarPorImportancia(importancia);*/
+        return null;
+    }
+
     public boolean createTask(Task task) {
         return repository.createTask(task);
     }
