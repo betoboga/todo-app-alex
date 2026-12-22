@@ -1,6 +1,7 @@
 package com.todo.controller;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import com.sun.net.httpserver.HttpExchange;
@@ -25,6 +26,8 @@ public class TaskController {
             getAll(ex);
         } else if (metodo.equals("GET") && ruta.startsWith("/tasks/")) {
             devolverPorID(ex);
+        } else if (metodo.equals("GET") && ruta.startsWith("/task/")) {
+            devolverNombrePorID(ex);
         } else if (metodo.equals("POST") && ruta.equals("/tasks")) {
             create(ex);
         } else {
@@ -70,10 +73,45 @@ public class TaskController {
         HttpResponses.sendJson(ex, 200, task.toJson());
     }
 
-    // Crea una nueva tarea; de momento responde 501
+    // Devuelve solo el nombre de una tarea por su id
+    private void devolverNombrePorID(HttpExchange ex) throws IOException {
+        String ruta = ex.getRequestURI().getPath();
+        String idTexto = ruta.substring("/task/".length());
+
+        int id;
+        try {
+            id = Integer.parseInt(idTexto);
+        } catch (NumberFormatException e) {
+            HttpResponses.send(ex, 400, "ID no válido");
+            return;
+        }
+
+        Task task = service.devolverPorID(id);
+        if (task == null) {
+            HttpResponses.send(ex, 404, "Tarea no encontrada");
+            return;
+        }
+
+        HttpResponses.send(ex, 200, task.getTitulo());
+    }
+
+    // Crea una nueva tarea con el título que llega en el cuerpo de la petición
     private void create(HttpExchange ex) throws IOException {
-        // TODO (alumno): leer el cuerpo de la petición, crear la tarea y responder 201.
-        HttpResponses.send(ex, 501, "No implementado");
+        String titulo = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8).trim();
+
+        if (titulo.isEmpty()) {
+            HttpResponses.send(ex, 400, "El título no puede estar vacío");
+            return;
+        }
+
+        // El id es 0 porque el definitivo lo genera la base de datos
+        Task task = new Task(0, titulo, false);
+        if (!service.createTask(task)) {
+            HttpResponses.send(ex, 500, "No se ha podido crear la tarea");
+            return;
+        }
+
+        HttpResponses.sendJson(ex, 201, task.toJson());
     }
 
  

@@ -3,6 +3,9 @@ package com.todo.repository.impl;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.todo.database.ConexionBD;
@@ -13,43 +16,136 @@ public class TaskRepositoryImpl implements TaskRepository  {
 
     @Override
     public List<Task> findAll() {
-        String query = "SELECT * FROM tasks"; // Reemplaza "tasks" con el nombre de tu tabla en la base de datos
+        //TODO: Transformar el ResultSet en una lista de objetos Task y devolverla
+        //TODO: DEVOVLER LA LISTA
+        List<Task> tasks = new ArrayList<>();
+        String query = "SELECT * FROM task";
+
         try (Connection conexionBD = ConexionBD.conectar();
-    PreparedStatement preparedStatement = conexionBD.prepareStatement(query)) {
+            PreparedStatement preparedStatement = conexionBD.prepareStatement(query);
+            ResultSet resultSet = preparedStatement.executeQuery()) {
 
-            ResultSet resultSet = preparedStatement.executeQuery();
-
-            //TODO: Transformar el ResultSet en una lista de objetos Task y devolverla
-            //TODO: DEVOVLER LA LISTA
-            
-        } catch (Exception e) {
+            while (resultSet.next()) {
+                tasks.add(new Task(
+                        resultSet.getInt("id"),
+                        resultSet.getString("nombre"),
+                        resultSet.getBoolean("completada"),
+                        resultSet.getString("categoria"),
+                        resultSet.getString("importancia")
+                ));
+            }
+        } catch (SQLException | NullPointerException e) {
             // TODO: handle exception
+            System.out.println("Error al obtener las tareas: " + e.getMessage());
         }
-        return null;
+        return tasks;
     }
 
     @Override
     public Task devolverPorID(int id) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'devolverPorID'");
+        String query = "SELECT id, nombre, completada, categoria, importancia FROM task WHERE id = ?";
+
+        try (Connection conexionBD = ConexionBD.conectar();
+            PreparedStatement preparedStatement = conexionBD.prepareStatement(query)) {
+
+            preparedStatement.setInt(1, id);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    return mapTask(resultSet);
+                }
+            }
+        } catch (SQLException | NullPointerException e) {
+            System.out.println("Error al obtener la tarea " + id + ": " + e.getMessage());
+        }
+        return null;
     }
 
     @Override
     public boolean createTask(Task task) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'createTask'");
+        String query = "INSERT INTO task (nombre, completada, categoria, importancia) VALUES (?, ?, ?, ?)";
+
+        try (Connection conexionBD = ConexionBD.conectar();
+            PreparedStatement preparedStatement =
+                    conexionBD.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
+
+            preparedStatement.setString(1, task.getTitulo());
+            preparedStatement.setBoolean(2, task.isCompletada());
+            preparedStatement.setString(3, task.getCategoria());
+            preparedStatement.setString(4, task.getImportancia());
+
+            if (preparedStatement.executeUpdate() != 1) {
+                return false;
+            }
+
+            // Guarda en la tarea el id que ha generado la base de datos
+            try (ResultSet claves = preparedStatement.getGeneratedKeys()) {
+                if (claves.next()) {
+                    task.setId(claves.getInt(1));
+                }
+            }
+            return true;
+        } catch (SQLException | NullPointerException e) {
+            System.out.println("Error al crear la tarea: " + e.getMessage());
+            return false;
+        }
     }
 
     @Override
     public Task updateTask(Task task) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateTask'");
+        String query =
+                "UPDATE task SET titulo = ?, completada = ?, categoria = ?, importancia = ? WHERE id = ?";
+
+        try (Connection conexionBD = ConexionBD.conectar();
+            PreparedStatement preparedStatement = conexionBD.prepareStatement(query)) {
+
+            preparedStatement.setString(1, task.getTitulo());
+            preparedStatement.setBoolean(2, task.isCompletada());
+            preparedStatement.setString(3, task.getCategoria());
+            preparedStatement.setString(4, task.getImportancia());
+            preparedStatement.setInt(5, task.getId());
+
+            if (preparedStatement.executeUpdate() == 1) {
+                return task;
+            }
+        } catch (SQLException | NullPointerException e) {
+            System.out.println("Error al actualizar la tarea " + task.getId() + ": " + e.getMessage());
+        }
+        return null;
     }
 
     @Override
     public Task deleteTask(int id) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteTask'");
+        Task task = devolverPorID(id);
+        if (task == null) {
+            return null;
+        }
+
+        String query = "DELETE FROM task WHERE id = ?";
+        try (Connection conexionBD = ConexionBD.conectar();
+            PreparedStatement preparedStatement = conexionBD.prepareStatement(query)) {
+
+            preparedStatement.setInt(1, id);
+            if (preparedStatement.executeUpdate() == 1) {
+                return task;
+            }
+        } catch (SQLException | NullPointerException e) {
+            System.out.println("Error al eliminar la tarea " + id + ": " + e.getMessage());
+        }
+        return null;
+    }
+
+    private Task mapTask(ResultSet resultSet) throws SQLException {
+        return new Task(
+                resultSet.getInt("id"),
+                resultSet.getString("nombre"),
+                resultSet.getBoolean("completada"),
+                resultSet.getString("categoria"),
+                resultSet.getString("importancia")
+        );
     }
     
 }

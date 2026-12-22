@@ -1,16 +1,17 @@
 package com.todo.service;
 
 import com.todo.model.Task;
-import com.todo.repository.InMemoryTaskRepository;
 
 import java.util.List;
 
+import com.todo.repository.impl.TaskRepositoryImpl;
+
 public class TaskService {
 
-    private InMemoryTaskRepository repository;
+    private TaskRepositoryImpl repository;
 //TODO: Cambiar al TaskRepositoryImpl
     public TaskService() {
-        this.repository = new InMemoryTaskRepository();
+        this.repository = new TaskRepositoryImpl();
     }
 
     public List<Task> findAll() {
@@ -21,6 +22,7 @@ public class TaskService {
         return repository.devolverPorID(id);
     }
 
-
-    //TODO: CREAR TASK
+    public boolean createTask(Task task) {
+        return repository.createTask(task);
+    }
 }
