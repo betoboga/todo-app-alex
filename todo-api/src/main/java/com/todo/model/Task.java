@@ -8,7 +8,18 @@ public class Task {
     private String categoria;
     private String importancia;
 
+    
+
+
+
     public Task(int id, String titulo, boolean completada) {
+        this.id = id;
+        this.titulo = titulo;
+        this.completada = completada;
+        this.categoria = "General";
+        this.importancia = "Media";
+    }
+    public Task( String titulo, boolean completada) {
         this.id = id;
         this.titulo = titulo;
         this.completada = completada;

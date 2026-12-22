@@ -63,12 +63,11 @@ public class TaskRepositoryImpl implements TaskRepository  {
 
     @Override
     public boolean createTask(Task task) {
-        // TODO Auto-generated method stub
         String query = "INSERT INTO task (nombre, completada, categoria, importancia) VALUES (?, ?, ?, ?)";
 
         try (Connection conexionBD = ConexionBD.conectar();
             PreparedStatement preparedStatement =
-                    conexionBD.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
+                    conexionBD.prepareStatement(query)) {
 
             preparedStatement.setString(1, task.getTitulo());
             preparedStatement.setBoolean(2, task.isCompletada());
@@ -79,12 +78,7 @@ public class TaskRepositoryImpl implements TaskRepository  {
                 return false;
             }
 
-            // Guarda en la tarea el id que ha generado la base de datos
-            try (ResultSet claves = preparedStatement.getGeneratedKeys()) {
-                if (claves.next()) {
-                    task.setId(claves.getInt(1));
-                }
-            }
+         
             return true;
         } catch (SQLException | NullPointerException e) {
             System.out.println("Error al crear la tarea: " + e.getMessage());

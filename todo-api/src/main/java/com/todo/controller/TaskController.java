@@ -104,8 +104,7 @@ public class TaskController {
             return;
         }
 
-        // El id es 0 porque el definitivo lo genera la base de datos
-        Task task = new Task(0, titulo, false);
+        Task task = new Task( titulo, false);
         if (!service.createTask(task)) {
             HttpResponses.send(ex, 500, "No se ha podido crear la tarea");
             return;
