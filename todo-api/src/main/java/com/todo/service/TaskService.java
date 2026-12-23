@@ -23,8 +23,7 @@ public class TaskService {
     }
 
     public List<Task> ordenarPorImportancia(String importancia){
-        /*repository.ordenarPorImportancia(importancia);*/
-        return null;
+        return repository.ordenarPorImportancia(importancia);
     }
 
     public boolean createTask(Task task) {

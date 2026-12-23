@@ -141,5 +141,22 @@ public class TaskRepositoryImpl implements TaskRepository  {
                 resultSet.getString("importancia")
         );
     }
+    public List<Task> ordenarPorImportancia(String importancia){
+        String consulta = "SELECT * FROM task WHERE importancia=?";
+        try(Connection conexionBD = ConexionBD.conectar();
+            PreparedStatement preparedStatement = conexionBD.prepareStatement(consulta)){
+            preparedStatement.setString(1, importancia);
+
+            ResultSet resultSet = preparedStatement.executeQuery();
+            List<Task> resultado = new ArrayList();
+            while(resultSet.next()){
+                resultado.add(mapTask(resultSet));
+            }
+            return resultado;
+        }catch(SQLException e){
+            System.out.println("Error: No se ha podido ordenar por importancia." + e.getMessage());
+        }
+        return null;
+    }
     
 }
