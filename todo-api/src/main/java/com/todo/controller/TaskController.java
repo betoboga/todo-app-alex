@@ -28,6 +28,7 @@ public class TaskController {
             devolverNombrePorID(ex);
         }else if (metodo.equals("GET") && ruta.startsWith("/tasks/importancia/")) {
             ordenarPorImportancia(ex);
+            ordenarPorImportancia(ex);
         } else if (metodo.equals("POST") && ruta.equals("/tasks")) {
             create(ex);
         } else if (metodo.equals("GET") && ruta.startsWith("/tasks/")) {

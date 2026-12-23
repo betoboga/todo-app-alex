@@ -6,11 +6,22 @@ const formNueva = document.getElementById("form-nueva");
 const inputTitulo = document.getElementById("titulo");
 const formBuscar = document.getElementById("form-buscar");
 const inputId = document.getElementById("id-tarea");
+const botonesImportancia = document.querySelectorAll(".opcion-importancia");
+let importanciaSeleccionada = "";
 
-// Pide todas las tareas y las pinta en la lista
+// Pide las tareas y aplica el filtro de importancia seleccionado
 async function cargarTareas() {
+    const importancia = importanciaSeleccionada;
+
     try {
-        const respuesta = await fetch(API_URL + "/tasks");
+        const url = importancia
+            ? API_URL + "/tasks/importancia/" + encodeURIComponent(importancia)
+            : API_URL + "/tasks";
+        const respuesta = await fetch(url, { method: "GET" });
+
+        if (importanciaSeleccionada !== importancia) {
+            return;
+        }
 
         if (!respuesta.ok) {
             listaTareas.textContent = "";
@@ -19,22 +30,28 @@ async function cargarTareas() {
         }
 
         const tareas = await respuesta.json();
-        pintarTareas(tareas);
+        pintarTareas(tareas, importancia);
         mostrarMensaje("", "");
     } catch (error) {
+        if (importanciaSeleccionada !== importancia) {
+            return;
+        }
+
         listaTareas.textContent = "";
         mostrarMensaje("No se pudo conectar con el servidor. ¿Está arrancado?", "error");
     }
 }
 
 // Crea la lista visual a partir de los datos recibidos
-function pintarTareas(tareas) {
+function pintarTareas(tareas, importancia) {
     listaTareas.textContent = "";
 
     if (tareas.length === 0) {
         const vacio = document.createElement("li");
         vacio.className = "vacio";
-        vacio.textContent = "No hay tareas todavía";
+        vacio.textContent = importancia
+            ? "No hay tareas de importancia " + importancia + "."
+            : "No hay tareas todavía";
         listaTareas.appendChild(vacio);
         return;
     }
@@ -132,5 +149,19 @@ formBuscar.addEventListener("submit", async (evento) => {
 
     await buscarPorId(id);
 });
+
+for (const boton of botonesImportancia) {
+    boton.addEventListener("click", () => {
+        importanciaSeleccionada = boton.dataset.importancia;
+
+        for (const opcion of botonesImportancia) {
+            const seleccionada = opcion === boton;
+            opcion.classList.toggle("activa", seleccionada);
+            opcion.setAttribute("aria-pressed", String(seleccionada));
+        }
+
+        cargarTareas();
+    });
+}
 
 cargarTareas();

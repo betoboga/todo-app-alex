@@ -74,7 +74,8 @@ public class TaskRepositoryImpl implements TaskRepository  {
             preparedStatement.setString(3, task.getCategoria());
             preparedStatement.setString(4, task.getImportancia());
 
-            if (preparedStatement.executeUpdate() != 1) {
+            int rowsAffected = preparedStatement.executeUpdate();
+            if (rowsAffected != 1) {
                 return false;
             }
 
